@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kongware</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    
+    <meta property="og:title" content="Kongware - Inovação e Desenvolvimento de Software">
+    <meta property="og:description" content="A Kongware é uma célula de inovação focada no desenvolvimento de soluções de software criativas e eficientes para diversos desafios tecnológicos.">
+    <meta property="og:image" content="https://www.kongware.wuaze.com/imagens/kongware-preview.jpg"> <meta property="og:url" content="https://kongware.wuaze.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="pt_BR">
+
+    
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#5D3A9B"> 
+    <link rel="shortcut icon" href="images/logo_letter.png  " type="image/png">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden; /* Prevent horizontal scrollbars from animations */
+        }
+        /* Custom Purple and Teal from Kongware's branding */
+        .bg-kong-purple { background-color: #5D3A9B; }
+        .text-kong-purple { color: #966cdf; }
+        .border-kong-purple { border-color: #5D3A9B; }
+
+        .bg-kong-teal { background-color: #00A99D; }
+        .text-kong-teal { color: #00A99D; }
+        .border-kong-teal { border-color: #00A99D; }
+
+        .hover\:bg-kong-purple-dark:hover { background-color: #4A2D7A; }
+        .hover\:bg-kong-teal-dark:hover { background-color: #007A70; }
+
+        .section-padding {
+            padding-top: 4rem; /* 64px */
+            padding-bottom: 4rem; /* 64px */
+        }
+        @media (min-width: 768px) {
+            .section-padding {
+                padding-top: 6rem; /* 96px */
+                padding-bottom: 6rem; /* 96px */
+            }
+        }
+        .smooth-scroll {
+            scroll-behavior: smooth;
+        }
+        
+        /* Futuristic Hero Background */
+        .hero-futuristic-bg {
+            background: linear-gradient(-45deg, #5D3A9B, #4A2D7A, #003F3A, #00A99D);
+            background-size: 400% 400%;
+            animation: gradientBG 25s ease infinite;
+            position: relative;
+        }
+        .hero-futuristic-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-image: 
+                radial-gradient(circle at 20% 20%, rgba(255,255,255,0.05) 1px, transparent 1px),
+                radial-gradient(circle at 80% 80%, rgba(255,255,255,0.05) 1px, transparent 1px);
+            background-size: 50px 50px;
+            opacity: 0.5;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Interactive Animations */
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        .animate-pulse-glow {
+            animation: pulse-glow 2s infinite alternate;
+        }
+        @keyframes pulse-glow {
+            from { box-shadow: 0 0 15px -5px #00A99D, 0 0 30px -10px #00A99D inset; }
+            to { box-shadow: 0 0 25px 0px #00A99D, 0 0 40px -5px #00A99D inset; }
+        }
+        
+        /* Scroll Reveal Animations - Ensured smooth appearance for service cards */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px); 
+            transition: opacity 1s ease-out, transform 1s ease-out; 
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Card hover effect */
+        .service-card:hover, .case-card:hover {
+            transform: translateY(-8px) scale(1.03);
+            box-shadow: 0 10px 20px rgba(0, 169, 157, 0.3), 0 0 15px rgba(93, 58, 155, 0.2);
+        }
+        .transition2 {
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+
+        /* Futuristic Section Title Underline */
+        .futuristic-underline {
+            position: relative;
+            display: inline-block;
+        }
+        .futuristic-underline::after {
+            content: '';
+            position: absolute;
+            width: 70%;
+            height: 3px;
+            bottom: -10px;
+            left: 15%;
+            background: linear-gradient(90deg, #00A99D, #5D3A9B);
+            border-radius: 2px;
+            animation: underline-flow 3s infinite alternate;
+        }
+        @keyframes underline-flow {
+            0% { width: 50%; left: 25%; }
+            100% { width: 80%; left: 10%; }
+        }
+
+        /* Button enhancements - New Shimmer Effect */
+        .btn-futuristic {
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden; 
+            /* Ensure border-radius is applied for clipping. Tailwind's rounded-lg is 0.5rem */
+            border-radius: 0.5rem; 
+        }
+        .btn-futuristic:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 169, 157, 0.4);
+        }
+        .btn-futuristic::after { /* Shimmer effect element */
+            content: "";
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                to right,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0) 40%,
+                rgba(255, 255, 255, 0.3) 50%, /* Brighter shimmer line */
+                rgba(255, 255, 255, 0) 60%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: translateX(-100%) rotate(10deg); /* Start off-screen, slightly rotated */
+            transition: transform 0.85s ease-out; /* Slower, smoother transition */
+            pointer-events: none; /* Ensure it doesn't interfere with clicks */
+            border-radius: inherit; /* Make shimmer element also rounded, crucial for clipping */
+        }
+        .btn-futuristic:hover::after {
+            transform: translateX(100%) rotate(10deg); /* Slide across the button */
+        }
+
+        .h-10{
+            border-radius: 15px;
+        }
+
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-100 smooth-scroll">
+
+    <header id="header" class="bg-kong-purple/90 backdrop-blur-md shadow-lg fixed w-full z-50 transition-all duration-300">
+        <div class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <a href="#home" class="flex items-center space-x-2 text-2xl font-bold text-white">
+                <img src="images/logo_monkey.png" alt="Kongware Cia Logo" class="h-10" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline';">
+                <span style="display:none;">Kongware</span> </a>
+            <nav class="hidden md:flex space-x-1">
+                <a href="#home" class="text-gray-200 hover:text-kong-teal px-3 py-2 rounded-md hover:bg-white/10 transition duration-300">Home</a>
+                <a href="#sobre" class="text-gray-200 hover:text-kong-teal px-3 py-2 rounded-md hover:bg-white/10 transition duration-300">Sobre Nós</a>
+                <a href="#servicos" class="text-gray-200 hover:text-kong-teal px-3 py-2 rounded-md hover:bg-white/10 transition duration-300">Serviços</a>
+                <a href="#cases" class="text-gray-200 hover:text-kong-teal px-3 py-2 rounded-md hover:bg-white/10 transition duration-300">Cases</a>
+                <a href="#contato" class="text-gray-200 hover:text-kong-teal px-3 py-2 rounded-md hover:bg-white/10 transition duration-300">Contato</a>
+            </nav>
+            <div class="md:hidden">
+                <button id="mobile-menu-button" class="text-white focus:outline-none">
+                    <i class="fas fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+        <div id="mobile-menu" class="hidden md:hidden bg-kong-purple/95 backdrop-blur-sm">
+            <a href="#home" class="block py-3 px-4 text-sm text-gray-200 hover:bg-kong-teal hover:text-white transition duration-300">Home</a>
+            <a href="#sobre" class="block py-3 px-4 text-sm text-gray-200 hover:bg-kong-teal hover:text-white transition duration-300">Sobre Nós</a>
+            <a href="#servicos" class="block py-3 px-4 text-sm text-gray-200 hover:bg-kong-teal hover:text-white transition duration-300">Serviços</a>
+            <a href="#cases" class="block py-3 px-4 text-sm text-gray-200 hover:bg-kong-teal hover:text-white transition duration-300">Cases</a>
+            <a href="#contato" class="block py-3 px-4 text-sm text-gray-200 hover:bg-kong-teal hover:text-white transition duration-300">Contato</a>
+        </div>
+    </header>
+
+    <section id="home" class="pt-28 md:pt-36 pb-20 md:pb-28 hero-futuristic-bg overflow-hidden">
+        <div class="container mx-auto px-6 text-center relative z-10">
+            <img src="images/logo.png" alt="Mascote Gorila Roxo da Kongware" class="w-36 h-36 md:w-48 md:h-48 mx-auto mb-8 rounded-full shadow-2xl border-4 border-kong-teal animate-float" onerror="this.src='https://placehold.co/150x150/5D3A9B/FFFFFF?text=🦍'; this.classList.remove('animate-float');">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-6 reveal">
+                <span class="text-kong-teal">Inovação</span> e <span class="text-kong-purple">Automação</span> Sob Medida para o <span class="text-white">Futuro</span>
+            </h1>
+            <p class="text-lg md:text-xl text-gray-300 mb-12 max-w-3xl mx-auto reveal" style="transition-delay: 0.2s;">
+                Na Kongware Cia, projetamos o amanhã, hoje. Transformamos desafios complexos em soluções de software e automação inteligentes, impulsionando seu negócio para a próxima era digital.
+            </p>
+
+            <a href="#servicos">
+                <button href="#sevicos" class="bg-kong-teal text-white font-semibold py-4 px-10 rounded-lg text-lg hover:bg-kong-teal-dark transition duration-300 shadow-lg btn-futuristic animate-pulse-glow reveal">
+                    Explore Nossas Soluções <i class="fas fa-rocket ml-2"></i>
+                </button>
+            </a>
+        </div>
+    </section>
+
+    <section id="sobre" class="section-padding bg-gray-800">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-kong-teal mb-16 reveal futuristic-underline">Desvendando a Kongware Cia</h2>
+            <div class="flex flex-col md:flex-row items-center gap-8 md:gap-12">
+                <div class="md:w-1/2 reveal">
+                    <img src="images/crew.png" alt="Crew team" class="rounded-lg shadow-xl w-full border-2 border-kong-purple/50" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                    <p style="display:none;" class="text-3xl font-bold text-white">Kongware Innovating Crew</p>
+                </div>
+                <div class="md:w-1/2 text-gray-300 text-lg reveal" style="transition-delay: 0.2s;">
+                    <p class="mb-4">
+                        Somos arquitetos do futuro digital, apaixonados por tecnologia e inovação. Na Kongware Cia, não apenas criamos softwares e sistemas de automação; nós <strong class="text-kong-teal">esculpimos experiências</strong> que redefinem o possível. Nosso mascote, o <strong class="text-kong-purple">Gorila Roxo Visionário</strong>, simboliza nossa força disruptiva, inteligência estratégica e criatividade ilimitada.
+                    </p>
+                    <p class="mb-4">
+                        Nossa missão é <strong class="text-kong-teal">catalisar a transformação digital</strong>, simplificando a complexidade, otimizando a performance e capacitando empresas a liderarem em seus setores. Combinamos expertise técnica de ponta com uma abordagem consultiva e imersiva.
+                    </p>
+                    <p>
+                        Com um time de especialistas <strong class="text-kong-purple">neuro-conectados</strong> às últimas tendências e tecnologias emergentes, estamos prontos para co-criar o futuro do seu negócio.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="servicos" class="section-padding bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-kong-teal mb-16 reveal futuristic-underline">Nossas Soluções de Vanguarda</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-800 p-8 rounded-xl shadow-2xl flex flex-col items-center text-center service-card reveal">
+                    <div class="p-5 rounded-full bg-kong-purple mb-6 inline-block ring-2 ring-kong-teal/50">
+                        <i class="fas fa-code text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Desenvolvimento de Software </h3>
+                    <p class="text-gray-400">
+                        Exploramos o futuro com softwares sob medida, perfeitamente alinhados com a vanguarda tecnológica e os objetivos exponenciais do seu negócio.
+                    </p>
+                </div>
+                <div class="bg-gray-800 p-8 rounded-xl shadow-2xl flex flex-col items-center text-center service-card reveal" style="transition-delay: 0.15s;"> 
+                    <div class="p-5 rounded-full bg-kong-purple mb-6 inline-block ring-2 ring-kong-teal/50">
+                        <i class="fas fa-cogs text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Automação Neural Inteligente</h3>
+                    <p class="text-gray-400">
+                        Implementamos soluções de automação com IA para otimizar fluxos de trabalho complexos, liberar potencial humano e exponenciar a produtividade.
+                    </p>
+                </div>
+                <div class="bg-gray-800 p-8 rounded-xl shadow-2xl flex flex-col items-center text-center service-card reveal" style="transition-delay: 0.3s;"> 
+                    <div class="p-5 rounded-full bg-kong-purple mb-6 inline-block ring-2 ring-kong-teal/50">
+                        <i class="fas fa-mobile-alt text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Experiências Web & Mobile Imersivas</h3>
+                    <p class="text-gray-400">
+                        Construímos portais web dinâmicos e aplicativos móveis intuitivos que transcendem o comum, engajando usuários em jornadas digitais memoráveis.
+                    </p>
+                </div>
+                <div class="bg-gray-800 p-8 rounded-xl shadow-2xl flex flex-col items-center text-center service-card reveal" style="transition-delay: 0.45s;"> 
+                    <div class="p-5 rounded-full bg-kong-purple mb-6 inline-block ring-2 ring-kong-teal/50">
+                        <i class="fas fa-robot text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Chatbots Conversacionais Avançados</h3>
+                    <p class="text-gray-400">
+                        Criamos assistentes virtuais com IA que oferecem interações fluidas, personalizadas e eficientes, revolucionando o atendimento e o engajamento.
+                    </p>
+                </div>
+                <div class="bg-gray-800 p-8 rounded-xl shadow-2xl flex flex-col items-center text-center service-card reveal" style="transition-delay: 0.6s;"> 
+                    <div class="p-5 rounded-full bg-kong-purple mb-6 inline-block ring-2 ring-kong-teal/50">
+                        <i class="fas fa-lightbulb text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Consultoria Tecnológica Estratégica</h3>
+                    <p class="text-gray-400">
+                        Navegamos o ecossistema tecnológico para traçar rotas de inovação personalizadas, garantindo que sua empresa esteja sempre à frente.
+                    </p>
+                </div>
+                 <div class="bg-gray-800 p-8 rounded-xl shadow-2xl flex flex-col items-center text-center service-card reveal" style="transition-delay: 0.75s;"> 
+                    <div class="p-5 rounded-full bg-kong-purple mb-6 inline-block ring-2 ring-kong-teal/50">
+                        <i class="fas fa-chart-line text-4xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-semibold text-white mb-3">Inteligência de Dados & Ads Preditivos</h3>
+                    <p class="text-gray-400">
+                        Transformamos dados brutos em insights acionáveis e otimizamos campanhas de publicidade com precisão algorítmica para resultados exponenciais.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="cases" class="section-padding bg-gray-800">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-kong-teal mb-16 reveal futuristic-underline">Projetos que Moldam o Amanhã</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-gray-900 rounded-lg overflow-hidden shadow-xl group case-card reveal">
+                    <img src="https://placehold.co/600x400/00A99D/2C2C2C?text=Projeto+SeuZé" alt="Case Study 1" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Ecossistema de Gestão Integrada</h3>
+                        <p class="text-sm text-kong-teal mb-3">#AutomaçãoAvançada #NextGen</p>
+                        <p class="text-gray-400 text-sm mb-4">
+                            Desenvolvemos um sistema integrado para a Padaria do Seu Zé, automatizando desde o controle de estoque de insumos até a gestão de vendas e pedidos.
+                        </p>
+                        <a href="#" class="text-kong-teal hover:text-kong-purple font-medium transition duration-300 group-hover:tracking-wider">Explorar Case <i class="fas fa-angle-right ml-1 group-hover:ml-2 transition-all"></i></a>
+                    </div>
+                </div>
+                <div class="bg-gray-900 rounded-lg overflow-hidden shadow-xl group case-card reveal" style="transition-delay: 0.15s;">
+                    <img src="https://placehold.co/600x400/5D3A9B/2C2C2C?text=Projeto+Aurora" alt="Case Study 2" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Plataforma escola de Jiu-Jitzu</h3>
+                        <p class="text-sm text-kong-teal mb-3">#Web3 #E-commerceDistribuído </p>
+                        <p class="text-gray-400 text-sm mb-4">
+                            Plataforma digital para uma escola de Jiu-Jitzu, integrando gestão de alunos, pagamentos recorrentes, agendamento de aulas e loja virtual de equipamentos, tudo com experiência fluida e segura.
+                        </p>
+                        <a href="#" class="text-kong-teal hover:text-kong-purple font-medium transition duration-300 group-hover:tracking-wider">Explorar Case <i class="fas fa-angle-right ml-1 group-hover:ml-2 transition-all"></i></a>
+                    </div>
+                </div>
+                <div class="bg-gray-900 rounded-lg overflow-hidden shadow-xl group case-card reveal" style="transition-delay: 0.3s;">
+                    <img src="https://placehold.co/600x400/00A99D/2C2C2C?text=Projeto+Oracle" alt="Case Study 3" class="w-full h-56 object-cover group-hover:scale-105 transition-transform duration-300">
+                    <div class="p-6">
+                        <h3 class="text-xl font-semibold text-white mb-2">Assistente Virtual Cognitivo</h3>
+                        <p class="text-sm text-kong-teal mb-3">#IAConversacional #ExperiênciaDoCliente</p>
+                        <p class="text-gray-400 text-sm mb-4">
+                            Implementação de um chatbot com processamento de linguagem natural avançado, elevando a satisfação do cliente e otimizando o suporte.
+                        </p>
+                        <a href="#" class="text-kong-teal hover:text-kong-purple font-medium transition duration-300 group-hover:tracking-wider">Explorar Case <i class="fas fa-angle-right ml-1 group-hover:ml-2 transition-all"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contato" class="section-padding bg-gray-900">
+        <div class="container mx-auto px-6">
+            <h2 class="text-3xl md:text-4xl font-bold text-center text-kong-teal mb-16 reveal futuristic-underline">Conecte-se ao Futuro Conosco</h2>
+            <div class="max-w-3xl mx-auto bg-gray-800 p-8 md:p-12 rounded-xl shadow-2xl reveal">
+                <p class="text-center text-gray-300 mb-8 text-lg">
+                    Pronto para impulsionar sua empresa para a próxima dimensão? Tem um projeto visionário ou quer explorar as fronteiras da tecnologia? Nossa equipe está pronta para co-criar.
+                </p>
+                <form id="contactForm">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                        <div>
+                            <label for="name" class="block mb-2 text-sm font-medium text-gray-300">Seu Nome</label>
+                            <input type="text" id="name" name="name" class="bg-gray-700 border border-gray-600 text-gray-100 text-sm rounded-lg focus:ring-kong-teal focus:border-kong-teal block w-full p-3 placeholder-gray-500" placeholder="Ex: Ada Lovelace" required>
+                        </div>
+                        <div>
+                            <label for="email" class="block mb-2 text-sm font-medium text-gray-300">Seu Email</label>
+                            <input type="email" id="email" name="email" class="bg-gray-700 border border-gray-600 text-gray-100 text-sm rounded-lg focus:ring-kong-teal focus:border-kong-teal block w-full p-3 placeholder-gray-500" placeholder="Ex: ada@example.com" required>
+                        </div>
+                    </div>
+                    <div class="mb-6">
+                        <label for="subject" class="block mb-2 text-sm font-medium text-gray-300">Assunto</label>
+                        <input type="text" id="subject" name="subject" class="bg-gray-700 border border-gray-600 text-gray-100 text-sm rounded-lg focus:ring-kong-teal focus:border-kong-teal block w-full p-3 placeholder-gray-500" placeholder="Ex: Projeto de Automação Avançada" required>
+                    </div>
+                    <div class="mb-6">
+                        <label for="message" class="block mb-2 text-sm font-medium text-gray-300">Sua Mensagem</label>
+                        <textarea id="message" name="message" rows="5" class="bg-gray-700 border border-gray-600 text-gray-100 text-sm rounded-lg focus:ring-kong-teal focus:border-kong-teal block w-full p-3 placeholder-gray-500" placeholder="Descreva sua visão, desafio ou consulta..." required></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-kong-teal text-white font-semibold py-3 px-6 rounded-lg text-lg hover:bg-kong-teal-dark transition duration-300 shadow-md btn-futuristic">
+                        Enviar Proposta Futurista <i class="fas fa-paper-plane ml-2"></i>
+                    </button>
+                    <div id="form-message" class="mt-4 text-center"></div>
+                </form>
+                <div class="mt-10 text-center text-gray-400">
+                    <p class="mb-2">Ou conecte-se diretamente através dos nossos canais quânticos:</p>
+                    <p><i class="fas fa-envelope mr-2 text-kong-teal"></i> <a href="mailto:kongwarecia@gmail.com" class="hover:text-kong-teal">kongwarecia@gmail.com</a></p>
+                    <p class="mt-1"><i class="fas fa-phone mr-2 text-kong-teal"></i> <a href="https://wa.me/5531984152360">(31) 98415-2360 (Teletransporte em breve)</a></p>
+                </div>
+            </div>
+        </div>
+   </section>
+
+    <footer class="bg-kong-purple text-gray-300 py-12 border-t-2 border-kong-teal/30">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex justify-center items-center space-x-3 mb-6">
+                <img src="images/logo_letter.png" alt="Kongware Icon" class="h-10" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <img src="images/logo_monkey.png" alt="Kongware Icon" class="h-10" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
+                <p style="display:none;" class="text-3xl font-bold text-white">Kongware Cia</p>
+            </div>
+            <p class="mb-4 text-lg">Conectando ideias, construindo o futuro, <span class="text-kong-teal">hoje com ALEMÃO</span>.</p>
+            <div class="flex justify-center space-x-6 mb-6">
+                <a href="https://discord.gg/AdT494T9Zc" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-kong-teal text-3xl transition duration-300 transform hover:scale-125">
+                    <i class="fab fa-discord"></i>
+                </a>
+                <a href="#" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-kong-teal text-3xl transition duration-300 transform hover:scale-125">
+                    <i class="fab fa-linkedin"></i> 
+                </a>
+                <a href="https://github.com/kongware" target="_blank" rel="noopener noreferrer" class="text-gray-300 hover:text-kong-teal text-3xl transition duration-300 transform hover:scale-125">
+                    <i class="fab fa-github"></i> 
+                </a>
+            </div>
+            <p class="text-sm">&copy; <span id="currentYear"></span> Kongware Cia. & Todos os direitos reservados à inovação.</p>
+            <p class="text-xs mt-2">Projetado por <a href="https://neuxxkk.github.io/portifolio" style="color:chartreuse">vitornms</a> no Multiverso com <i class="fas fa-atom text-kong-teal animate-spin" style="animation-duration: 3s;"></i> e <i class="fas fa-infinity text-kong-purple"></i></p>
+        </div>
+    </footer>
+
+    <button id="scrollToTopBtn" class="hidden fixed bottom-6 right-6 bg-kong-teal text-white w-14 h-14 rounded-full shadow-lg hover:bg-kong-teal-dark transition duration-300 z-50 flex items-center justify-center text-xl animate-pulse-glow">
+        <i class="fas fa-chevron-up"></i>
+    </button>
+
+    <script>
+        // Mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileMenuIcon = mobileMenuButton.querySelector('i');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+            mobileMenu.classList.toggle('opacity-0');
+            mobileMenu.classList.toggle('opacity-100');
+            mobileMenu.classList.toggle('translate-y-[-10px]'); 
+            if (mobileMenu.classList.contains('hidden')) {
+                mobileMenuIcon.classList.remove('fa-times');
+                mobileMenuIcon.classList.add('fa-bars');
+            } else {
+                mobileMenuIcon.classList.remove('fa-bars');
+                mobileMenuIcon.classList.add('fa-times');
+            }
+        });
+
+        document.querySelectorAll('#mobile-menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden', 'opacity-0');
+                mobileMenu.classList.remove('opacity-100', 'translate-y-[-10px]');
+                mobileMenuIcon.classList.remove('fa-times');
+                mobileMenuIcon.classList.add('fa-bars');
+            });
+        });
+        
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    const headerOffset = document.getElementById('header').offsetHeight;
+                    const elementPosition = targetElement.getBoundingClientRect().top;
+                    const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+        
+                    window.scrollTo({
+                        top: offsetPosition,
+                        behavior: "smooth"
+                    });
+                }
+            });
+        });
+
+        document.getElementById('currentYear').textContent = new Date().getFullYear();
+
+        document.querySelectorAll(".service-card, .case-card").forEach(card => {
+            card.addEventListener("mouseover", () => {
+                card.classList.add("transition2");
+                card.style.transitionDelay = "0s";
+            });
+        });
+
+        const contactForm = document.getElementById('contactForm');
+        const formMessage = document.getElementById('form-message');
+
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            if (name && email && subject && message) {
+                // EmailJS integration
+                emailjs.init('FDg9zbfq-NeTCeM4M'); // Replace with your EmailJS public key
+
+                emailjs.send('service_mbirtce', 'template_88wbhip', {
+                    name: name,
+                    email: email,
+                    subject: subject,
+                    message: message    
+                })
+                .then(function(response) {
+                    formMessage.innerHTML = '<p class="text-green-400"><i class="fas fa-check-circle mr-2"></i>Mensagem enviada com sucesso!</p>';
+                    contactForm.reset();
+                    setTimeout(() => { formMessage.innerHTML = ''; }, 5000);
+                }, function(error) {
+                    formMessage.innerHTML = '<p class="text-red-400"><i class="fas fa-exclamation-triangle mr-2"></i>Erro ao enviar mensagem. Tente novamente.</p>';
+                    setTimeout(() => { formMessage.innerHTML = ''; }, 4000);
+                });
+            } else {
+                formMessage.innerHTML = '<p class="text-red-400"><i class="fas fa-exclamation-triangle mr-2"></i>Falha na transmissão. Por favor, preencha todos os campos quânticos.</p>';
+                setTimeout(() => { formMessage.innerHTML = ''; }, 4000);
+            }
+        });
+
+        const scrollToTopBtn = document.getElementById('scrollToTopBtn');
+        const header = document.getElementById('header');
+        
+        window.onscroll = function() {
+            // Scroll to top button visibility
+            if (document.body.scrollTop > 200 || document.documentElement.scrollTop > 200) {
+                scrollToTopBtn.classList.remove('hidden');
+            } else {
+                scrollToTopBtn.classList.add('hidden');
+            }
+
+            // Header shrink and style change
+            if (window.pageYOffset > 50) {
+                header.classList.add('py-2', 'bg-kong-purple/95'); 
+                header.classList.remove('py-3', 'bg-kong-purple/90');
+            } else {
+                header.classList.add('py-3', 'bg-kong-purple/90');
+                header.classList.remove('py-2', 'bg-kong-purple/95');
+            }
+        };
+        scrollToTopBtn.addEventListener('click', () => {
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        });
+
+        // Scroll Reveal Logic
+        const revealElements = document.querySelectorAll('.reveal');
+        const revealOnScroll = () => {
+            const windowHeight = window.innerHeight;
+            revealElements.forEach(el => {
+                const elementTop = el.getBoundingClientRect().top;
+                // Adjust the offset for when the animation triggers
+                if (elementTop < windowHeight - 50) { // Trigger when element is closer to bottom of viewport
+                    el.classList.add('visible');
+                }
+            });
+        }
+        window.addEventListener('scroll', revealOnScroll);
+        setTimeout(revealOnScroll, 100); 
+
+        // Service Worker Registration
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('/sw.js') // Certifique-se que o caminho para sw.js está correto
+                    .then(registration => {
+                        console.log('ServiceWorker registrado com sucesso no escopo: ', registration.scope);
+                    })
+                    .catch(error => {
+                        console.log('Falha ao registrar o ServiceWorker: ', error);
+                    });
+            });
+        }
+
+
+    </script>
+    <!-- Add this in your <head> or before </body> -->
+    <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+</body>
+</html>
